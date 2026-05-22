@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Test de Amor</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600;700;800&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+:root {
+  --bg: #fff3e0;
+  --bg2: #fff8f0;
+  --rose: #e91e8c;
+  --peach: #ff7043;
+  --coral: #ff5252;
+  --amber: #ffa000;
+  --text: #bf360c;
+  --text2: #6d1a0e;
+  --light: #ffccbc;
+  --mid: #ffab91;
+  --white: #fff9f5;
+  --male: #1976d2;
+  --female: #c2185b;
+  --heart: #e53935;
+}
+
+body {
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 390px;
+  min-height: 100vh;
+  background: linear-gradient(160deg, #fff3e0 0%, #fce4ec 50%, #fff8e1 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* decorative bg circles */
+.bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.12;
+}
+.bc1 { width:200px;height:200px;top:-80px;right:-60px;background:#e91e8c; }
+.bc2 { width:150px;height:150px;bottom:60px;left:-50px;background:#ff7043; }
+.bc3 { width:80px;height:80px;top:200px;left:20px;background:#ffd54f; }
+
+.header {
+  width:100%;
+  padding: 26px 20px 10px;
+  text-align: center;
+  position: relative;
+  z-index:1;
+}
+
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  font-size: 36px;
+  animation: spin-heart 4s linear infinite;
+}
+@keyframes spin-heart{
+  0%{transform:rotate(-10deg) scale(1);}
+  25%{transform:rotate(10deg) scale(1.15);}
+  50%{transform:rotate(-5deg) scale(1);}
+  75%{transform:rotate(8deg) scale(1.1);}
+  100%{transform:rotate(-10deg) scale(1);}
+}
+
+.logo-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: 40px;
+  line-height: 1;
+}
+.lt1 { color: var(--female); }
+.lt2 { color: var(--peach); }
+
+.tagline {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--text);
+  font-weight: 600;
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+.wave-div {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--mid) 30%, var(--rose) 50%, var(--mid) 70%, transparent 100%);
+  margin: 10px 0 0;
+}
+
+/* FORM */
+#screen-form {
+  width:100%;
+  padding: 20px 20px 0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  position:relative;
+  z-index:1;
+}
+
+/* gender badge */
+.gender-field {
+  width:100%;
+  background: var(--white);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 2px 12px rgba(230,81,0,0.1);
+}
+
+.gender-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  flex-shrink: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.badge-male {
+  background: #e3f2fd;
+  border: 2px solid #90caf9;
+}
+.badge-female {
+  background: #fce4ec;
+  border: 2px solid #f48fb1;
+}
+
+.gender-symbol {
+  font-size: 20px;
+  line-height: 1;
+}
+.male-sym { color: var(--male); }
+.female-sym { color: var(--female); }
+
+.gender-label-small {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 1px;
+}
+.male-label { color: var(--male); }
+.female-label { color: var(--female); }
+
+.field-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fl-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.photo-zone-sp {
+  width: 80px;
+  height: 80px;
+  border: 2.5px dashed var(--mid);
+  border-radius: 14px;
+  background: #fffaf7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  transition: border-color 0.2s;
+  flex-shrink: 0;
+}
+.photo-zone-sp.has-photo { border-style: solid; border-color: var(--peach); }
+.photo-zone-sp img { width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; border-radius:12px; }
+.photo-zone-sp .pz-icon { font-size:26px; color:var(--mid); }
+.photo-zone-sp .pz-hint { font-size:9px; font-weight:700; color:var(--mid); margin-top:3px; }
+.photo-zone-sp input[type="file"] { display:none; }
+
+.middle-conn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 20px;
+  margin: -4px 0;
+}
+.heart-mid { color: var(--heart); animation: hbm 1s ease-in-out infinite; }
+@keyframes hbm{0%,100%{transform:scale(1);}50%{transform:scale(1.3);}}
+.plus-sp { color: var(--mid); font-weight: 800; }
+
+.btn-calcular {
+  width: 100%;
+  height: 54px;
+  background: linear-gradient(135deg, #ff7043, #e91e63);
+  border: none;
+  border-radius: 14px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 1px;
+  cursor: pointer;
+  text-transform: uppercase;
+  box-shadow: 0 5px 20px rgba(233,30,99,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  -webkit-appearance: none;
+  margin-top: 4px;
+}
+.btn-calcular:active{transform:scale(0.97);}
+.btn-calcular .btn-hearts { letter-spacing: 3px; font-size: 18px; }
+
+/* RESULT */
+#screen-result {
+  display:none;
+  width:100%;
+  flex-direction:column;
+  align-items:center;
+  padding: 8px 20px 0;
+  position:relative;
+  z-index:1;
+}
+
+.res-names-sp {
+  font-family: 'Dancing Script', cursive;
+  font-size: 22px;
+  color: var(--female);
+  margin-bottom: 6px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.gender-icons-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 22px;
+}
+.gi-male { color: var(--male); }
+.gi-female { color: var(--female); }
+.gi-heart { color: var(--heart); font-size: 26px; animation: hbm 1s ease-in-out infinite; }
+
+.heart-box {
+  width: 265px;
+  height: 245px;
+  position: relative;
+  margin: 0 auto;
+}
+
+.hsvg3 {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 30px rgba(229,57,53,0.5));
+}
+
+.hovl3 {
+  position:absolute;
+  top:0;left:0;right:0;bottom:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+}
+
+.sp-pair {
+  font-family: 'Dancing Script', cursive;
+  font-size: 16px;
+  color: rgba(255,255,255,0.9);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  margin-top: 18px;
+  letter-spacing: 1px;
+}
+
+.sp-pct {
+  font-family: 'Dancing Script', cursive;
+  font-size: 62px;
+  color: #fff;
+  text-shadow: 0 3px 12px rgba(0,0,0,0.25);
+  line-height: 1;
+}
+
+.compatible-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.8);
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.res-msg-sp {
+  margin-top: 16px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  padding: 0 10px;
+  min-height: 24px;
+  line-height: 1.5;
+}
+
+.btn-volver {
+  margin-top: 20px;
+  width: 100%;
+  height: 48px;
+  background: var(--white);
+  border: 2px solid var(--light);
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--peach);
+  cursor: pointer;
+  -webkit-appearance: none;
+}
+
+@keyframes latido {
+  0%,100%{transform:scale(1);}
+  20%{transform:scale(1.09);}
+  40%{transform:scale(1);}
+  60%{transform:scale(1.06);}
+  80%{transform:scale(1);}
+}
+
+/* floating petals */
+.petals { position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:0; }
+.petal { position:absolute;bottom:-30px;font-size:14px;opacity:0.2;animation:floatPetal linear infinite; }
+@keyframes floatPetal{
+  0%{transform:translateY(0) rotate(0deg);opacity:0.2;}
+  100%{transform:translateY(-110vh) rotate(45deg);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="petals" id="petals"></div>
+
+<div class="app">
+  <div class="bg-circle bc1"></div>
+  <div class="bg-circle bc2"></div>
+  <div class="bg-circle bc3"></div>
+
+  <div class="header">
+    <div class="logo-wrap">
+      <div class="logo-icon">♡</div>
+      <div class="logo-text">
+        <span class="lt1">Test de</span> <span class="lt2">Amor</span>
+      </div>
+      <div class="logo-icon">♡</div>
+    </div>
+    <div class="tagline" id="tag-sp">¡Sube dos fotos y descubre<br>si están destinados el uno para el otro!</div>
+    <div class="wave-div"></div>
+  </div>
+
+  <!-- FORM -->
+  <div id="screen-form">
+
+    <!-- Male field -->
+    <div class="gender-field">
+      <div class="gender-badge badge-male">
+        <div class="gender-symbol male-sym">♂</div>
+        <div class="gender-label-small male-label">Él</div>
+      </div>
+      <div class="field-right">
+        <div class="fl-label">Foto de él</div>
+        <div class="photo-zone-sp" id="zoneEs1" onclick="document.getElementById('fEs1').click()">
+          <span class="pz-icon">📷</span>
+          <span class="pz-hint">Subir foto</span>
+          <img id="prevEs1" style="display:none">
+          <input type="file" id="fEs1" accept="image/*" onchange="loadPEs(1)">
+        </div>
+      </div>
+    </div>
+
+    <div class="middle-conn">
+      <span class="plus-sp">+</span>
+      <span class="heart-mid">♥</span>
+      <span class="plus-sp">+</span>
+    </div>
+
+    <!-- Female field -->
+    <div class="gender-field">
+      <div class="gender-badge badge-female">
+        <div class="gender-symbol female-sym">♀</div>
+        <div class="gender-label-small female-label">Ella</div>
+      </div>
+      <div class="field-right">
+        <div class="fl-label">Foto de ella</div>
+        <div class="photo-zone-sp" id="zoneEs2" onclick="document.getElementById('fEs2').click()">
+          <span class="pz-icon">📷</span>
+          <span class="pz-hint">Subir foto</span>
+          <img id="prevEs2" style="display:none">
+          <input type="file" id="fEs2" accept="image/*" onchange="loadPEs(2)">
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-calcular" onclick="calcularAmor()">
+      <span class="btn-hearts">♥♥♥</span>
+      CALCULAR AMOR
+      <span class="btn-hearts">♥♥♥</span>
+    </button>
+
+  </div>
+
+  <!-- RESULT -->
+  <div id="screen-result">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div id="rpEs1" style="width:60px;height:60px;border-radius:50%;background:var(--light);border:3px solid var(--peach);display:flex;align-items:center;justify-content:center;font-size:24px;">👨</div>
+      <div style="font-size:26px;color:var(--heart);animation:latido 1s ease-in-out infinite;">♥</div>
+      <div id="rpEs2" style="width:60px;height:60px;border-radius:50%;background:var(--light);border:3px solid var(--female);display:flex;align-items:center;justify-content:center;font-size:24px;">👩</div>
+    </div>
+    <div class="res-names-sp" id="rn-sp">✨ Compatibilidad ✨</div>
+    <div class="gender-icons-result">
+      <span class="gi-male">♂</span>
+      <span class="gi-heart">♥</span>
+      <span class="gi-female">♀</span>
+    </div>
+    <div class="heart-box">
+      <svg class="hsvg3" id="hsvg3" viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="diag3" patternUnits="userSpaceOnUse" width="14" height="14" patternTransform="rotate(45)">
+            <rect width="7" height="14" fill="#b71c1c"/>
+            <rect x="7" width="7" height="14" fill="#d32f2f"/>
+          </pattern>
+          <clipPath id="hc3">
+            <path d="M100 170 C100 170 10 110 10 55 C10 25 30 5 60 5 C78 5 92 15 100 28 C108 15 122 5 140 5 C170 5 190 25 190 55 C190 110 100 170 100 170Z"/>
+          </clipPath>
+          <linearGradient id="hfill3" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ef5350"/>
+            <stop offset="100%" stop-color="#b71c1c"/>
+          </linearGradient>
+        </defs>
+        <!-- shadow -->
+        <path d="M100 170 C100 170 10 110 10 55 C10 25 30 5 60 5 C78 5 92 15 100 28 C108 15 122 5 140 5 C170 5 190 25 190 55 C190 110 100 170 100 170Z"
+          fill="#7f0000" opacity="0.3" transform="translate(3,7)"/>
+        <!-- stripes -->
+        <path d="M100 170 C100 170 10 110 10 55 C10 25 30 5 60 5 C78 5 92 15 100 28 C108 15 122 5 140 5 C170 5 190 25 190 55 C190 110 100 170 100 170Z"
+          fill="url(#diag3)"/>
+        <!-- fill progress -->
+        <rect id="fo3" x="0" y="185" width="200" height="185" fill="url(#hfill3)" clip-path="url(#hc3)"/>
+        <!-- rim -->
+        <path d="M100 170 C100 170 10 110 10 55 C10 25 30 5 60 5 C78 5 92 15 100 28 C108 15 122 5 140 5 C170 5 190 25 190 55 C190 110 100 170 100 170Z"
+          fill="none" stroke="rgba(255,180,180,0.3)" stroke-width="3"/>
+        <!-- rim outer -->
+        <path d="M100 170 C100 170 10 110 10 55 C10 25 30 5 60 5 C78 5 92 15 100 28 C108 15 122 5 140 5 C170 5 190 25 190 55 C190 110 100 170 100 170Z"
+          fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="7"/>
+        <!-- shine -->
+        <ellipse cx="70" cy="44" rx="26" ry="16" fill="rgba(255,255,255,0.16)" transform="rotate(-22,70,44)"/>
+      </svg>
+      <div class="hovl3">
+        <div class="sp-pair" id="sp-pair3"></div>
+        <div class="sp-pct" id="sp-pct3">0%</div>
+        <div class="compatible-label">compatible</div>
+      </div>
+    </div>
+    <div class="res-msg-sp" id="rmsg3"></div>
+    <button class="btn-volver" onclick="volver()">↩ Intentar de nuevo</button>
+  </div>
+</div>
+
+<script>
+// petals
+const pt=document.getElementById('petals');
+const pSyms=['🌸','❀','✿','❁','♡'];
+for(let i=0;i<14;i++){
+  const p=document.createElement('div');
+  p.className='petal';
+  p.textContent=pSyms[Math.floor(Math.random()*pSyms.length)];
+  p.style.left=Math.random()*100+'%';
+  p.style.animationDuration=(7+Math.random()*9)+'s';
+  p.style.animationDelay=(Math.random()*10)+'s';
+  pt.appendChild(p);
+}
+
+let pdEs={1:null,2:null};
+
+function loadPEs(n){
+  const file=document.getElementById(n===1?'fEs1':'fEs2').files[0];
+  if(!file)return;
+  const r=new FileReader();
+  r.onload=function(e){
+    pdEs[n]=e.target.result;
+    const prev=document.getElementById(n===1?'prevEs1':'prevEs2');
+    prev.src=e.target.result; prev.style.display='block';
+    const zone=document.getElementById(n===1?'zoneEs1':'zoneEs2');
+    zone.classList.add('has-photo');
+    zone.querySelector('.pz-icon').style.display='none';
+    zone.querySelector('.pz-hint').style.display='none';
+  };
+  r.readAsDataURL(file);
+}
+
+const mensajes=[
+  [90,"💕 ¡Amor eterno! Están hechos el uno para el otro."],
+  [75,"❤️ ¡Gran compatibilidad! El amor está en el aire."],
+  [60,"🌸 ¡Buenas vibraciones! Pueden llegar lejos juntos."],
+  [45,"😊 Hay chispa. ¡Denle una oportunidad al amor!"],
+  [30,"🤔 Complicado… pero el amor todo lo puede."],
+  [0,"😅 Quizás mejor como amigos, ¡por ahora!"]
+];
+
+function calcularAmor(){
+  if(!pdEs[1]||!pdEs[2]){alert('¡Por favor sube las dos fotos!');return;}
+  const sc=((pdEs[1].length*17+pdEs[2].length*13)%62)+38;
+  document.getElementById('screen-form').style.display='none';
+  document.getElementById('tag-sp').style.display='none';
+  document.querySelector('.wave-div').style.display='none';
+  const res=document.getElementById('screen-result');
+  res.style.display='flex';
+  document.getElementById('rpEs1').outerHTML=`<img id="rpEs1" src="${pdEs[1]}" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:3px solid var(--peach);">`;
+  document.getElementById('rpEs2').outerHTML=`<img id="rpEs2" src="${pdEs[2]}" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:3px solid var(--female);">`;
+  document.getElementById('sp-pair3').textContent='♥ ♥ ♥';
+  document.getElementById('sp-pct3').textContent='0%';
+  document.getElementById('rmsg3').textContent='';
+  document.getElementById('fo3').setAttribute('y','185');
+  const h=document.getElementById('hsvg3');
+  h.style.animation='latido 0.85s ease-in-out infinite';
+  let cur=0;
+  const iv=setInterval(()=>{
+    cur++;
+    document.getElementById('sp-pct3').textContent=cur+'%';
+    document.getElementById('fo3').setAttribute('y',(185-(cur/100)*185).toFixed(1));
+    if(cur>=sc){
+      clearInterval(iv);
+      h.style.animation='';
+      let m=''; for(const[mn,msg] of mensajes){if(sc>=mn){m=msg;break;}}
+      document.getElementById('rmsg3').textContent=m;
+    }
+  },30);
+}
+
+function volver(){
+  pdEs={1:null,2:null};
+  document.getElementById('screen-result').style.display='none';
+  document.getElementById('screen-form').style.display='flex';
+  document.getElementById('tag-sp').style.display='block';
+  document.querySelector('.wave-div').style.display='block';
+  for(const id of ['fEs1','fEs2']){document.getElementById(id).value='';}
+  for(const id of ['prevEs1','prevEs2']){const el=document.getElementById(id);el.style.display='none';el.src='';}
+  for(const id of ['zoneEs1','zoneEs2']){
+    const z=document.getElementById(id);
+    z.classList.remove('has-photo');
+    z.querySelector('.pz-icon').style.display='';
+    z.querySelector('.pz-hint').style.display='';
+  }
+}
+</script>
+</body>
+</html>
